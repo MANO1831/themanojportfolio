@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { MessageCircle, Moon, Sun, X } from "lucide-react";
-import manoLogo from "../../../Assets/Mano Logo.png";
+import manoLogoBlack from "../../../Assets/Mano Logo.png";
+import manoLogoWhite from "../../../Assets/Mano Logo(White).png";
 
 const contactEmail = "manomano1831@gmail.com";
 const themeChangeEvent = "mano-theme-change";
@@ -41,6 +42,10 @@ export default function Nav() {
     getServerThemeSnapshot,
   );
   const [isMessageOpen, setIsMessageOpen] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<
+    "idle" | "sending" | "success" | "error"
+  >("idle");
+  const manoLogo = isDarkMode ? manoLogoWhite : manoLogoBlack;
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("mano-theme");
@@ -66,20 +71,48 @@ export default function Nav() {
     };
   }, []);
 
-  const sendMessage = (event: React.FormEvent<HTMLFormElement>) => {
+  const sendMessage = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const name = String(formData.get("name") ?? "").trim();
     const email = String(formData.get("email") ?? "").trim();
     const message = String(formData.get("message") ?? "").trim();
-    const subject = `Portfolio message from ${name}`;
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    setSubmitStatus("sending");
 
-    window.location.href = `mailto:${contactEmail}?${new URLSearchParams({
-      subject,
-      body,
-    })}`;
-    setIsMessageOpen(false);
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "f11524b4-2dea-4152-aed0-6f127c09524b",
+          subject: `Portfolio enquiry from ${name}`,
+          from_name: "Mano Portfolio",
+          replyto: email,
+          name,
+          email,
+          message,
+          botcheck: "",
+        }),
+      });
+      const result = await response.json();
+      if (
+        !response.ok ||
+        (result.success !== true &&
+          result.success !== "true" &&
+          result.success !== "Confirmation email sent")
+      ) {
+        throw new Error("Enquiry could not be submitted.");
+      }
+      form.reset();
+      setSubmitStatus("success");
+    } catch (error) {
+      console.error("Enquiry submission failed:", error);
+      setSubmitStatus("error");
+    }
   };
 
   const toggleTheme = () => {
@@ -92,11 +125,11 @@ export default function Nav() {
   return (
     <>
       <nav className="sticky top-4 z-50 mx-auto mt-4 flex w-[min(92%,760px)] items-center justify-between rounded-full border border-line bg-card/90 px-3 py-2 backdrop-blur">
-        <Link href="/" aria-label="Mano Creative Hub home" className="h-10 w-28 overflow-hidden">
+        <Link href="/" aria-label="Mano Creative Hub home" className="h-10 w-28 overflow-hidden rounded-full">
           <Image
             src={manoLogo}
             alt="Mano Creative Hub"
-            className="h-full w-full object-cover object-center mix-blend-multiply"
+            className="h-full w-full object-cover object-center"
           />
         </Link>
         <ul className="hidden gap-6 font-mono text-xs sm:flex">
@@ -146,7 +179,7 @@ export default function Nav() {
               <div>
                 <h2 id="say-hi-title" className="font-display text-3xl">Hello,  </h2>
                 <p className="mt-1 text-sm text-muted">
-                  Write a message and we’ll open an email to {contactEmail}.
+                  Write a message and it will be sent directly to {contactEmail}.
                 </p>
               </div>
               <button
@@ -189,10 +222,23 @@ export default function Nav() {
               </label>
               <button
                 type="submit"
+                disabled={submitStatus === "sending"}
                 className="w-full rounded-full bg-accent px-4 py-3 text-sm text-white transition-colors hover:bg-ink"
               >
-                Continue to email
+                {submitStatus === "sending" ? "Sending..." : "Send enquiry"}
               </button>
+              <div aria-live="polite" className="text-center text-xs">
+                {submitStatus === "success" && (
+                  <p className="text-accent">
+                    Enquiry sent successfully.
+                  </p>
+                )}
+                {submitStatus === "error" && (
+                  <p className="text-red-600">
+                    Could not send the enquiry. Please try again.
+                  </p>
+                )}
+              </div>
             </form>
           </section>
         </div>

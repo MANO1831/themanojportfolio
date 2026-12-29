@@ -1,4 +1,4 @@
-import { Code2, Globe, LayoutTemplate, Megaphone, Palette, PenTool } from "lucide-react";
+import { Code2, Globe, LayoutTemplate, Megaphone, Palette, PenTool, Sparkles } from "lucide-react";
 import Accent from "../Accent";
 import SectionHead from "../SectionHead";
 
@@ -39,6 +39,13 @@ const skills = [
     sub: "Responsive Websites",
     text: "Clean, responsive websites that balance visual appeal, functionality, usability, and clear communication.",
   },
+
+  {
+    icon: Sparkles,
+    title: "Vibe Coding",
+    sub: "AI-Assisted Prototyping & Development",
+    text: "Turning ideas into working products fast with AI tools like Claude, then refining the code, design and details by hand.",
+  }
 ];
 
 export default function Skills() {

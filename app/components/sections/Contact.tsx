@@ -20,7 +20,12 @@ export default function Contact() {
         Let’s build <Accent>something good.</Accent>
       </h2>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="mailto:manomano1831@gmail.com" className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-xs text-white transition-colors hover:bg-accent">
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=manomano1831@gmail.com"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-xs text-white transition-colors hover:bg-accent"
+        >
           <Mail size={14} /> manomano1831@gmail.com
         </a>
         <a href="tel:+917530089974" className="inline-flex items-center gap-2 rounded-full border border-transparent bg-white px-5 py-3 text-xs transition-colors hover:border-line">

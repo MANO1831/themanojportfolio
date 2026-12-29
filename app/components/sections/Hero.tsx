@@ -1,15 +1,23 @@
 import Image from "next/image";
-import { Mail } from "lucide-react";
+import {
+  Dumbbell,
+  Globe,
+  LayoutTemplate,
+  Mail,
+  Palette,
+  PenTool,
+  Sparkles,
+} from "lucide-react";
 import Accent from "../Accent";
 import manoAvatar from "../../../Assets/Mano-Avatar.png";
 
-const projectColors = [
-  "bg-teal-700",
-  "bg-orange-800",
-  "bg-slate-800",
-  "bg-olive-600",
-  "bg-indigo-700",
-  "bg-fuchsia-900",
+const projectIcons = [
+  { icon: Palette, color: "bg-teal-700", label: "Cantra Branding", href: "/work/cantra" },
+  { icon: Globe, color: "bg-orange-800", label: "Website Design", href: "/work/website-design" },
+  { icon: Dumbbell, color: "bg-slate-800", label: "Fitness Application", href: "/work/fitness-application" },
+  { icon: LayoutTemplate, color: "bg-lime-800", label: "UI Case Study", href: "/work/ui-case-study" },
+  { icon: PenTool, color: "bg-indigo-700", label: "Logo Overview", href: "/work/logo-overview" },
+  { icon: Sparkles, color: "bg-fuchsia-900", label: "3dots Branding", href: "/work/3dots-branding" },
 ];
 
 export default function Hero() {
@@ -28,16 +36,18 @@ export default function Hero() {
       <p className="mt-6 text-[12px] text-muted">· Product design · Branding · Design systems · Front-end</p>
       <p className="label mt-10">Selected work</p>
       <div className="mx-auto mt-4 flex w-fit items-center gap-2 rounded-2xl border border-line bg-paper p-2">
-        {projectColors.map((color, index) => (
+        {projectIcons.map(({ icon: Icon, color, label, href }) => (
           <a
-            key={color}
-            href="#work"
-            aria-label={`Project ${index + 1}`}
-            className={`h-11 w-11 rounded-xl ${color} ${color === "bg-olive-600" ? "bg-lime-800" : ""}`}
-          />
+            key={label}
+            href={href}
+            aria-label={label}
+            className={`grid h-11 w-11 place-items-center rounded-xl ${color} text-white`}
+          >
+            <Icon size={18} strokeWidth={1.6} />
+          </a>
         ))}
         <span className="mx-1 h-6 w-px bg-line" />
-        <a href="#contact" aria-label="Email" className="grid h-11 w-11 place-items-center rounded-xl border border-line text-muted">
+        <a  aria-label="Email" className="grid h-11 w-11 place-items-center rounded-xl border border-line text-muted">
           <Mail size={16} />
         </a>
       </div>

@@ -2,6 +2,7 @@ import { ArrowUp, ArrowUpRight, Mail } from "lucide-react";
 import { SiBehance, SiGithub, SiX } from "@icons-pack/react-simple-icons";
 import type { IconType } from "@icons-pack/react-simple-icons";
 import Accent from "../Accent";
+import BookingBadge from "../BookingBadge";
 
 const socials: { label: string; icon?: IconType; mark?: string; href?: string }[] = [
   { label: "Behance", icon: SiBehance, href: "https://www.behance.net/manomano27" },
@@ -13,9 +14,7 @@ const socials: { label: string; icon?: IconType; mark?: string; href?: string }[
 export default function Contact() {
   return (
     <section id="contact" className="dotted mx-auto my-16 w-[min(94%,1180px)] rounded-3xl border border-line bg-card px-6 py-14 text-center sm:px-12 sm:py-20">
-      <span className="inline-flex items-center gap-2 rounded-full border border-accent/60 px-3 py-1.5 font-mono text-[9px] tracking-wide text-accent">
-        ● BOOKING NEW PROJECTS — NOV ’26
-      </span>
+      <BookingBadge />
       <h2 className="mt-7 font-display text-4xl leading-tight sm:text-5xl md:text-6xl">
         Let’s build <Accent>something good.</Accent>
       </h2>
@@ -31,7 +30,7 @@ export default function Contact() {
         <a href="tel:+917530089974" className="inline-flex items-center gap-2 rounded-full border border-transparent bg-white px-5 py-3 text-xs transition-colors hover:border-line">
           Book a Call <ArrowUpRight size={12} />
         </a>
-      </div>
+      </div>  
       <div className="mt-8 flex justify-center gap-3">
         {socials.map(({ label, icon: Icon, mark, href }) => (
           <a

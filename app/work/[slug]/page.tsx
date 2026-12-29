@@ -7,6 +7,8 @@ import Contact from "../../components/sections/Contact";
 import Nav from "../../components/sections/Nav";
 import { projects } from "../projects";
 
+export const instant = false;
+
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
